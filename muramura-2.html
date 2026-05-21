@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ムラムラした、その時に備えて | 動画レビュー＆おすすめサービス情報</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --surface: #16161a;
+      --surface2: #1e1e24;
+      --accent: #c8a96e;
+      --accent2: #e8c98e;
+      --text: #e8e6e0;
+      --muted: #888880;
+      --border: #2a2a32;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-left: 24px;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(160deg, #1a1620 0%, #0d0d0f 60%);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 24px;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.6rem, 5vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .hero p { color: var(--muted); font-size: 0.95rem; max-width: 480px; margin: 0 auto; }
+
+    /* MAIN */
+    main { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.4rem;
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
+      margin: 64px 0 32px;
+    }
+
+    /* ABOUT */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 32px;
+    }
+    .about-card h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      color: var(--accent2);
+    }
+    .about-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
+
+    /* ARTICLES */
+    .articles { display: grid; gap: 24px; }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .article-card:hover { border-color: var(--accent); }
+
+    /* サムネイルグリッド */
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      background: #000;
+      padding: 3px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .thumb-item {
+      aspect-ratio: 3/4;
+      background: var(--surface2);
+      border: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+    }
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      position: absolute;
+      top: 0; left: 0;
+    }
+    .thumb-placeholder { font-size: 1.6rem; opacity: 0.3; }
+    .thumb-label { font-size: 0.58rem; color: var(--muted); text-align: center; }
+
+    /* カード本文 */
+    .article-content { padding: 28px 32px 32px; }
+    .article-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .article-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 2px 8px;
+    }
+    .article-date { font-size: 0.78rem; color: var(--muted); }
+    .article-content h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .article-content > p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .article-body { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 8px; }
+    .article-body h3 { font-size: 1rem; color: var(--accent2); margin: 20px 0 8px; }
+    .article-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+    .rating-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 0.85rem; }
+    .rating-label { color: var(--muted); min-width: 80px; }
+    .stars { color: var(--accent); }
+    .recommend-box {
+      background: var(--surface2);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      margin-top: 20px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 80px;
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+    }
+    footer p { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+    .footer-logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">ムラムラした、その時に備えて</a>
+      <nav>
+        <a href="#about">このサイトについて</a>
+        <a href="#articles">レビュー記事</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-tag">動画サービス レビューサイト</div>
+    <h1>ムラムラした、<br>その時に備えて</h1>
+    <p>実際に使って感じたことを、正直にレビューしています。サービス選びの参考にどうぞ。</p>
+  </div>
+
+  <main>
+
+    <h2 class="section-title" id="about">このサイトについて</h2>
+    <div class="about-card">
+      <h2>管理人より</h2>
+      <p>はじめまして、管理人のムラムラと申します。</p>
+      <p>「いざその気になった時に、どのサービスを使えばいいか分からない」そんな経験はありませんか？このサイトでは、さまざまな動画配信サービスを実際に利用したうえで、率直な感想やレビューをまとめています。</p>
+      <p>コンテンツの充実度・使いやすさ・料金などを中心に、実体験をもとに情報をお届けしていきます。いざという時の参考にどうぞ。</p>
+    </div>
+
+    <h2 class="section-title" id="articles">レビュー記事</h2>
+    <div class="articles">
+
+      <!-- 記事1 -->
+      <div class="article-card">
+        <div class="thumb-grid">
+          <!-- ★ ここにDMMアフィリリンクの画像を貼る。srcに画像URLを入れて display:none を消すだけでOK ★ -->
+          <div class="thumb-item">
+            <img src="" alt="作品1" style="display:none">
+            <span class="thumb-placeholder">🎬</span>
+            <span class="thumb-label">ここに画像URL</span>
+          </div>
+          <div class="thumb-item">
+            <img src="" alt="作品2" style="display:none">
+            <span class="thumb-placeholder">🎬</span>
+            <span class="thumb-label">ここに画像URL</span>
+          </div>
+          <div class="thumb-item">
+            <img src="" alt="作品3" style="display:none">
+            <span class="thumb-placeholder">🎬</span>
+            <span class="thumb-label">ここに画像URL</span>
+          </div>
+        </div>
+        <div class="article-content">
+          <div class="article-meta">
+            <span class="article-tag">サービス紹介</span>
+            <span class="article-date">2025年5月</span>
+          </div>
+          <h2>【2025年版】おすすめ動画配信サービスを徹底比較｜選び方のポイントも解説</h2>
+          <p>動画配信サービスは年々増え、どれを選べばよいか迷う方も多いと思います。本記事では主要なサービスを比較しながら、選ぶ際のポイントを解説します。</p>
+          <div class="article-body">
+            <h3>動画配信サービスを選ぶ3つのポイント</h3>
+            <p>① <strong style="color:var(--text)">コンテンツの種類・量</strong>：自分が見たいジャンルが充実しているか確認しましょう。邦画・洋画・アニメ・成人向けコンテンツなど、サービスによって強みが異なります。</p>
+            <p>② <strong style="color:var(--text)">料金プラン</strong>：月額制・都度課金・見放題など、利用スタイルに合った料金体系を選ぶことが重要です。</p>
+            <p>③ <strong style="color:var(--text)">画質・使いやすさ</strong>：スマホ・PC・テレビなど複数デバイスで快適に視聴できるかも確認ポイントです。</p>
+            <h3>DMMプレミアムについて</h3>
+            <p>DMMが提供する動画配信サービスは、幅広いジャンルのコンテンツを取り揃えており、特に成人向けコンテンツの充実度は業界トップクラスです。月額制の見放題プランがあり、コストパフォーマンスも高い印象です。</p>
+            <div class="rating-row"><span class="rating-label">コンテンツ量</span><span class="stars">★★★★★</span></div>
+            <div class="rating-row"><span class="rating-label">使いやすさ</span><span class="stars">★★★★☆</span></div>
+            <div class="rating-row"><span class="rating-label">コスパ</span><span class="stars">★★★★★</span></div>
+            <div class="recommend-box">✔ 動画ジャンルの幅広さと料金のバランスを重視するなら、DMMの動画サービスは有力な選択肢のひとつです。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 記事2 -->
+      <div class="article-card">
+        <div class="thumb-grid">
+          <div class="thumb-item">
+            <img src="" alt="作品4" style="display:none">
+            <span class="thumb-placeholder">🎬</span>
+            <span class="thumb-label">ここに画像URL</span>
+          </div>
+          <div class="thumb-item">
+            <img src="" alt="作品5" style="display:none">
+            <span class="thumb-placeholder">🎬</span>
+            <span class="thumb-label">ここに画像URL</span>
+          </div>
+          <div class="thumb-item">
+            <img src="" alt="作品6" style="display:none">
+            <span class="thumb-placeholder">🎬</span>
+            <span class="thumb-label">ここに画像URL</span>
+          </div>
+        </div>
+        <div class="article-content">
+          <div class="article-meta">
+            <span class="article-tag">使い方ガイド</span>
+            <span class="article-date">2025年5月</span>
+          </div>
+          <h2>動画配信サービスを賢く使う方法｜無料トライアル・ポイント活用術まとめ</h2>
+          <p>動画配信サービスには無料体験期間やポイントサービスが用意されていることが多く、うまく活用することでお得に楽しめます。本記事ではその活用術をまとめます。</p>
+          <div class="article-body">
+            <h3>無料トライアルを活用する</h3>
+            <p>多くのサービスでは初回登録時に無料トライアル期間が設けられています。期間中に使い勝手やコンテンツを確認してから継続するかを判断するのがおすすめです。</p>
+            <h3>ポイント・クーポンを賢く使う</h3>
+            <p>DMMをはじめとした動画サービスでは、購入額に応じたポイント還元やクーポン配布が行われることがあります。まとめて購入するよりもポイントを使いながら都度購入する方がお得になるケースもあります。</p>
+            <h3>複数サービスの使い分けもあり</h3>
+            <p>見放題コンテンツと都度課金コンテンツを複数のサービスで使い分けることで、月の支出を抑えながら楽しめる場合があります。自分の視聴習慣に合わせて検討してみてください。</p>
+            <div class="recommend-box">✔ まずは無料トライアルで試してみることが、自分に合ったサービスを見つける一番の近道です。</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-logo">ムラムラした、その時に備えて</div>
+    <p>当サイトはアフィリエイト広告を利用しています。</p>
+    <p>掲載情報は執筆時点のものです。最新情報は各サービス公式サイトをご確認ください。</p>
+    <p style="margin-top:16px;">© 2025 ムラムラした、その時に備えて</p>
+  </footer>
+
+</body>
+</html>
